@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vistan 💖</title>
+
+  <style>
+    body {
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      font-family: "Comic Sans MS", cursive, sans-serif;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      width: 90%;
+      max-width: 350px;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    h1 {
+      color: #ff3b6f;
+      font-size: 1.8rem;
+    }
+
+    p {
+      font-size: 1rem;
+      color: #444;
+    }
+
+    button {
+      font-size: 1rem;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      margin: 10px;
+    }
+
+    #yes {
+      background-color: #ff3b6f;
+      color: white;
+    }
+
+    #no {
+      background-color: #ccc;
+      position: absolute;
+    }
+
+    .tap {
+      font-size: 0.8rem;
+      color: #777;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <audio id="music" loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="card" id="card">
+    <h1>Vistan 💕</h1>
+    <p>Be honest…<br><strong>Will you be my Valentine?</strong> 😏</p>
+
+    <button id="yes" onclick="yesClicked()">Yes 💘</button>
+    <button id="no" onclick="moveNo()">No 🙄</button>
+
+    <div class="tap">🔊 Tap anywhere to enable music</div>
+  </div>
+
+  <script>
+    const music = document.getElementById("music");
+    let noCount = 0;
+
+    document.body.addEventListener("click", () => {
+      music.play().catch(() => {});
+    }, { once: true });
+
+    function yesClicked() {
+      document.body.innerHTML = `
+        <div style="
+          color:white;
+          text-align:center;
+          font-family:'Comic Sans MS', cursive;
+          padding:20px;
+        ">
+          <h1>YAYYYYY 💖💖💖</h1>
+          <h2>Congrats Vistan 😌</h2>
+          <p>You just made the BEST decision of your life.</p>
+          <p>Happy Valentine’s Day 😘</p>
+        </div>
+      `;
+    }
+
+    function moveNo() {
+      const noBtn = document.getElementById("no");
+      const messages = [
+        "Wrong answer 😐",
+        "Try again, Vistan 😒",
+        "Be serious 😭",
+        "You KNOW that’s a lie 😏",
+        "Just press yes already 💀"
+      ];
+
+      alert(messages[Math.min(noCount, messages.length - 1)]);
+      noCount++;
+
+      const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+      const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    }
+  </script>
+
+</body>
+</html>
